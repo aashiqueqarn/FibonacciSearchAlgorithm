@@ -32,7 +32,6 @@ class FibonacciSearch:
         expression = sympify(expression_string)
         x_value = symbol_value
         result = expression.subs(x, x_value)
-        # print(f"f({x_value:.4f}) = {result:.4f}")
         return result
 
     def calculate(self, expression_string, symbol):
@@ -62,7 +61,9 @@ class FibonacciSearch:
             if k == self.number_of_iterations:
                 if border_difference_l < self.uncertainty_interval:
                     print('Stopping criterion is satisfied')
-                    print(f"The boundary difference is: {self.boundary_b - self.boundary_a}")
+                    print(f"The boundary difference is: {(self.boundary_b - self.boundary_a):.4f}")
+        result = self.boundary_a, self.boundary_b
+        return result
 
 
 
@@ -73,12 +74,12 @@ number_of_iteration = 7
 expression_equation = "(1/ 4)x4 − (5/ 3)x3 − 6x2 + 19x − 7"
 print("=" * 50)
 print(f"The initial decision boundary is: [{a}, {b}]")
-print("+" * 50)
 fibSearch = FibonacciSearch(a, b, level_of_uncertainty, number_of_iteration)
-fibSearch.calculate(expression_equation, 'x')
-estimated_minimizer_x = (a + b) / 2
+final_boundary = fibSearch.calculate(expression_equation, 'x')
+print(f"The final boundary [a, b] = [{final_boundary[0]:.4f}, {final_boundary[1]:.4f}] ", )
+estimated_minimizer_x = (final_boundary[0] + final_boundary[1]) / 2
 evaluated_function = fibSearch.evaluate_equation(expression_equation, 'x', estimated_minimizer_x)
 print("=" * 50)
-print(f"Estimated minimizer x*: {estimated_minimizer_x}")
+print(f"Estimated minimizer x*: {estimated_minimizer_x:.4f}")
 print("=" * 50)
-print(f"Estimated function value f(x*): {evaluated_function}")
+print(f"Estimated function value f(x*): {evaluated_function:.4f}")
